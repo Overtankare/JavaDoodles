@@ -12,25 +12,29 @@ public class Numbers {
 				case "--collatz":
 					mode = "collatz";
 					break;
-				case "--iterations":
-					opts.iterations = new BigInteger(args[++i]);
+				case "--iterations" when mode.equals("fibonacci"):
+					opts.Fibonacci.iterations = new BigInteger(args[++i]);
 					break;
-				case "--digits":
-					opts.digits = new BigInteger(args[++i]);
-				case "--seed":
-					opts.seed = new BigInteger(args[++i]);
+				case "--digits" when mode.equals("fibonacci"):
+					opts.Fibonacci.maxDigits = new BigInteger(args[++i]);
+				case "--seed" when mode.equals("collatz"):
+					opts.Collatz.seed = new BigInteger(args[++i]);
 					break;
 				case "-tf" when mode.equals("collatz"):
-					opts.TrueFalse = true;
+					opts.Colaltz.TrueFalse = true;
 					break;
 		}
+	}
+	if (mode.equals("fibonacci")) {
+		Calculator.Fibonacci(opts.Fibonacci.iterations, opts.Fibonacci.digits, opts.Fibonacci.untilDone);
 	}
 }
 
 class Options {
 	class Fibonacci {
 		BigInteger iterations = 50;
-		BigInteger digits = 500;
+		BigInteger maxDigits = 500;
+		boolean untilDone = false;
 	}
 	class Collatz {
 		BigInteger seed = 100;

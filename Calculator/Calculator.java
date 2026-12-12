@@ -1,6 +1,6 @@
 import java.math.BigInteger;
 public class Main {
-	public BigInteger fibonacci(iterations, digits, untilDone) {
+	public BigInteger Fibonacci(iterations, digits, untilDone) {
 		if (iterations <=1) {
 			return iterations;
 		}
