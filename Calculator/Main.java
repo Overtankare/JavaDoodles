@@ -1,43 +1,59 @@
 import java.math.BigInteger;
-public class Numbers {
+public class Main {
 	public static void main(String[] args) {
 		Calculator calc = new Calculator();
 		Options opts = new Options();
 		String mode = "";
 		for (int i = 0; i < args.length; i++) {
-			switch(args[i]) {
+			String arg = args[i];
+			switch(arg) {
 				case "--fibonacci":
 					mode = "fibonacci";
 					break;
 				case "--collatz":
 					mode = "collatz";
 					break;
-				case "--iterations" when mode.equals("fibonacci"):
-					opts.Fibonacci.iterations = new BigInteger(args[++i]);
+				case "--iterations":
+					if (mode.equals("fibonacci")) {
+						opts.fibonacci.iterations = new BigInteger(args[++i]);
+					}
 					break;
-				case "--digits" when mode.equals("fibonacci"):
-					opts.Fibonacci.maxDigits = new BigInteger(args[++i]);
-				case "--seed" when mode.equals("collatz"):
-					opts.Collatz.seed = new BigInteger(args[++i]);
+				case "--digits":
+					if (mode.equals("fibonacci")) {
+						opts.fibonacci.maxDigits = new BigInteger(args[++i]);
+						opts.fibonacci.untilDone = true;
+					}
 					break;
-				case "-tf" when mode.equals("collatz"):
-					opts.Colaltz.TrueFalse = true;
+				case "--seed":
+					if (mode.equals("collatz")) {
+						opts.collatz.seed = new BigInteger(args[++i]);
+					}
 					break;
+				case "-tf":
+					if (mode.equals("collatz")) {
+						opts.collatz.TrueFalse = true;
+					}
+					break;
+			}
 		}
-	}
-	if (mode.equals("fibonacci")) {
-		Calculator.Fibonacci(opts.Fibonacci.iterations, opts.Fibonacci.digits, opts.Fibonacci.untilDone);
+		if (mode.equals("fibonacci")) {
+			BigInteger result = calc.Fibonacci(opts.fibonacci.iterations, opts.fibonacci.maxDigits, opts.fibonacci.untilDone);
+			System.out.println(result);
+		}
 	}
 }
 
 class Options {
+	Fibonacci fibonacci = new Fibonacci();
+	Collatz collatz = new Collatz();
 	class Fibonacci {
-		BigInteger iterations = 50;
-		BigInteger maxDigits = 500;
+		BigInteger iterations = new BigInteger("50");
+		BigInteger maxDigits = new BigInteger("500");
 		boolean untilDone = false;
 	}
 	class Collatz {
-		BigInteger seed = 100;
+		BigInteger seed = new BigInteger("100");
 		boolean TrueFalse = false;
 	}
 }
+
